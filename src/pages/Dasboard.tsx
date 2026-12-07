@@ -1,7 +1,7 @@
 function Dasboard() {
   return (
     <div>
-      <h1>Dasboard</h1>
+      <h1>Dasboardd</h1>
     </div>
   );
 }
