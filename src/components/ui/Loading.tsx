@@ -1,6 +1,11 @@
 function Loading() {
     return (
-        <div></div>
+        <div className="flex h-40 items-center justify-center">
+            <p>Loading..</p>
+        </div>
     )
 }
-export default Loading
+export default Loading;
+//git add .
+//git commit -m "commit message"
+//git push origin main

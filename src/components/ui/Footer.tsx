@@ -1,7 +1,13 @@
 function Footer() {
   return (
-    <div>
-      <h1>Footer</h1>
+    <div className="container mx-auto flex items-center justify-between rounded-xl border border-black p-4 mb-4">
+      <p className="font-bold">BlogHub</p>
+
+      <div className="flex items-center gap-6">
+        <p>Home</p>
+        <p>About</p>
+        <p>Contect</p>
+      </div>
     </div>
   );
 }

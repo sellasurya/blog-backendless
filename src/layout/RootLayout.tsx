@@ -4,7 +4,7 @@ import { Outlet } from "react-router";
 
 function RootLayoud() {
   return (
-    <div className="min-h-screen flex-col">
+    <div className="min-h-screen flex flex-col">
       <Navbar />
 
       <main className="flex-1">

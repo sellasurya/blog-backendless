@@ -8,14 +8,14 @@ interface NotFoundProps {
 
 function NotFound(props: NotFoundProps) {
   return (
-    <div className="flex h-40 items-center justify-center">
+    <div className="flex h-40 items-center justify-center flex-col">
       <p>{props.message ? props.message : "Not Found"}</p>
-
-
-    {props.showBtnHome &&}
-      <Link to="/">
-        <Button>Home</Button>
-      </Link>
+      
+      {props.showBtnHome && (
+        <Link to="/">
+          <Button>Home</Button>
+        </Link>
+      )}
     </div>
   );
 }
