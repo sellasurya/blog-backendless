@@ -1,17 +1,19 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import "./index.css";
+import { Toaster } from 'react-hot-toast';
 import { createBrowserRouter } from "react-router";
 import { RouterProvider } from "react-router/dom";
+import "./index.css";
+import RootLayoud from "./layout/RootLayout";
+import { autLoader } from "./loaders/authLoaders";
+import BlogDetail from "./pages/BlogDetail";
+import CreateBlog from "./pages/CreateBlog";
+import Dasboard from "./pages/Dasboard";
 import Home from "./pages/Home";
+import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Register2 from "./pages/Register2";
-import Login from "./pages/Login";
-import Dasboard from "./pages/Dasboard";
-import { autLoader } from "./loaders/authLoaders";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import BlogDetail from "./pages/BlogDetail";
-import RootLayoud from "./layout/RootLayout";
 
 const router = createBrowserRouter([
   {
@@ -46,6 +48,11 @@ const router = createBrowserRouter([
         path: "/blogs/:objectId",
         element: <BlogDetail />,
       },
+      {
+        path: "/write",
+        element: <CreateBlog />,
+        loader: autLoader
+      },
     ],
   },
 ]);
@@ -57,5 +64,7 @@ createRoot(document.getElementById("root")!).render(
     <QueryClientProvider client={queryClient}>
       <RouterProvider router={router} />,
     </QueryClientProvider>
+
+    <Toaster />
   </StrictMode>,
 );
